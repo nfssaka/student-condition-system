@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Kondisi Siswa - Pendataan Kondisi Siswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: "class" };
+    </script>
+  </head>
+
+  <body
+    class="bg-gradient-to-br from-teal-50 via-gray-50 to-emerald-100 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 text-gray-800 dark:text-gray-100 min-h-screen transition-colors duration-300 overflow-hidden"
+  >
+    <div class="flex h-screen overflow-hidden">
+      <!-- SIDEBAR -->
+      <aside
+        class="w-64 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md border-r border-gray-200 dark:border-gray-700 hidden md:flex flex-col justify-between z-20"
+      >
+        <div>
+          <div
+            class="p-5 border-b border-gray-100 dark:border-gray-700/60 flex items-center space-x-3"
+          >
+            <div class="bg-gradient-to-tr from-teal-500 to-emerald-400 text-white p-2.5 rounded-xl shadow-md shadow-teal-500/30">🏫</div>
+            <div>
+              <h1 class="font-bold text-xs text-teal-600 dark:text-teal-400 uppercase tracking-wider">
+                Pendataan
+              </h1>
+              <p class="text-xs text-gray-500 dark:text-gray-400">
+                Kondisi Siswa
+              </p>
+            </div>
+          </div>
+
+          <nav class="p-4 space-y-1.5 text-sm font-medium">
+            <a
+              href="/siswa"
+              class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors"
+            >
+              <span>📊</span><span>Dashboard</span>
+            </a>
+
+            <a
+              href="/siswa/form"
+              class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-teal-500 text-white shadow-md shadow-teal-500/20"
+            >
+              <span>📝</span><span>Form Kondisi Siswa</span>
+            </a>
+
+            <a
+              href="/siswa/status"
+              class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors"
+            >
+              <span>📋</span><span>Status Pengajuan</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="p-4 border-t border-gray-100 dark:border-gray-700/60">
+          <a
+            href="/logout"
+            class="flex items-center justify-center space-x-2 w-full px-4 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/40 text-sm font-medium transition-colors"
+          >
+            <span>🚪</span><span>Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- KONTEN UTAMA -->
+      <div class="flex-1 flex flex-col overflow-y-auto">
+        <!-- HEADER -->
+        <header
+          class="h-20 bg-white/60 dark:bg-gray-800/60 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-6 sm:px-10 sticky top-0 z-10"
+        >
+          <div class="font-bold text-base tracking-tight">Form Pengisian Kondisi</div>
+
+          <div class="flex items-center space-x-4">
+            <!-- Tombol Switch Mode Baru -->
+            <button
+              id="darkModeToggle"
+              class="bg-white/80 dark:bg-gray-700/80 backdrop-blur-md px-3.5 py-2 rounded-xl shadow-sm border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:scale-105 transition-all flex items-center gap-2 text-sm font-medium"
+            >
+              <span id="modeIcon">🌙</span>
+            </button>
+
+            <div class="flex items-center space-x-3 pl-2 border-l border-gray-200 dark:border-gray-700">
+              <span class="text-sm font-medium hidden sm:inline">Halo, <%= user.nama %>!</span>
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-500 to-emerald-400 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-teal-500/20">
+                <%= user.nama.charAt(0) %>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- FORMULIR -->
+        <main class="p-6 sm:p-10 max-w-3xl w-full mx-auto opacity-0 translate-y-4 animate-[fadeIn_0.6s_ease-out_forwards]">
+          <div
+            class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-gray-200/60 dark:border-gray-700/60 shadow-xl"
+          >
+            <h2 class="text-xl font-bold mb-2 tracking-tight">Formulir Kondisi Siswa</h2>
+
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">
+              Silakan lengkapi informasi kondisi tempat tinggal dan keluarga kamu dengan benar.
+            </p>
+
+            <!-- FORM DITAMBAHKAN enctype multipart/form-data dan action ke /siswa/form -->
+            <form action="/siswa/form" method="POST" enctype="multipart/form-data" class="space-y-5">
+              <!-- ALAMAT -->
+              <div>
+                <label
+                  class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2"
+                >
+                  Alamat Tempat Tinggal
+                  <span class="text-red-500">*</span>
+                </label>
+
+                <input
+                  type="text"
+                  name="alamat"
+                  required
+                  maxlength="255"
+                  placeholder="Masukkan alamat lengkap"
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/50 text-gray-800 dark:text-white text-sm focus:bg-white dark:focus:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all"
+                />
+              </div>
+
+              <!-- STATUS TINGGAL -->
+              <div>
+                <label
+                  class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2"
+                >
+                  Status Tempat Tinggal
+                  <span class="text-red-500">*</span>
+                </label>
+
+                <select
+                  name="status_tinggal"
+                  required
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/50 text-gray-800 dark:text-white text-sm focus:bg-white dark:focus:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all"
+                >
+                  <option value="">Pilih status tempat tinggal</option>
+                  <option value="bersama_orang_tua">Bersama Orang Tua</option>
+                  <option value="wali_keluarga">Wali Keluarga</option>
+                  <option value="kos">Kos</option>
+                  <option value="lainnya">Lainnya</option>
+                  <option value="tidak_ingin_menjawab">Tidak Ingin Menjawab</option>
+                </select>
+              </div>
+
+              <!-- KONDISI HUNIAN -->
+              <div>
+                <label
+                  class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2"
+                >
+                  Kondisi Hunian
+                  <span class="text-red-500">*</span>
+                </label>
+
+                <select
+                  name="kondisi_hunian"
+                  required
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/50 text-gray-800 dark:text-white text-sm focus:bg-white dark:focus:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all"
+                >
+                  <option value="">Pilih kondisi hunian</option>
+                  <option value="layak">Layak</option>
+                  <option value="cukup">Cukup</option>
+                  <option value="perlu_perbaikan">Perlu Perbaikan</option>
+                  <option value="tidak_ingin_menjawab">Tidak Ingin Menjawab</option>
+                </select>
+              </div>
+
+              <!-- KONDISI KELUARGA -->
+              <div>
+                <label
+                  class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2"
+                >
+                  Kondisi Keluarga
+                  <span class="text-red-500">*</span>
+                </label>
+
+                <select
+                  name="kondisi_keluarga"
+                  required
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/50 text-gray-800 dark:text-white text-sm focus:bg-white dark:focus:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all"
+                >
+                  <option value="">Pilih kondisi keluarga</option>
+                  <option value="tinggal_dengan_orang_tua">Tinggal dengan Orang Tua</option>
+                  <option value="salah_satu_orang_tua">Salah Satu Orang Tua</option>
+                  <option value="wali_keluarga">Wali Keluarga</option>
+                  <option value="lainnya">Lainnya</option>
+                  <option value="tidak_ingin_menjawab">Tidak Ingin Menjawab</option>
+                </select>
+              </div>
+
+              <!-- KENDALA -->
+              <div>
+                <label
+                  class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2"
+                >
+                  Kendala yang Dialami
+                </label>
+
+                <textarea
+                  name="kendala"
+                  rows="4"
+                  placeholder="Ceritakan kondisi atau kendala yang sedang kamu alami..."
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/50 text-gray-800 dark:text-white text-sm focus:bg-white dark:focus:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all"
+                ></textarea>
+              </div>
+
+              <!-- PESAN SISWA -->
+              <div>
+                <label
+                  class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2"
+                >
+                  Catatan Tambahan / Kebutuhan
+                </label>
+
+                <textarea
+                  name="pesan_siswa"
+                  rows="3"
+                  placeholder="Tuliskan kebutuhan atau catatan tambahan jika ada..."
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/50 text-gray-800 dark:text-white text-sm focus:bg-white dark:focus:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all"
+                ></textarea>
+              </div>
+
+              <!-- FITUR UPLOAD FOTO (DITAMBAHKAN DI SINI) -->
+              <div>
+                <label
+                  class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2"
+                >
+                  Unggah Foto / Bukti Kondisi (Opsional)
+                </label>
+                <input
+                  type="file"
+                  name="foto"
+                  accept="image/*"
+                  class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/50 text-xs file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-700 dark:file:bg-teal-950 dark:file:text-teal-300 hover:file:bg-teal-100 transition-all"
+                />
+              </div>
+
+              <!-- KETERANGAN -->
+              <p class="text-xs text-gray-500 dark:text-gray-400">
+                <span class="text-red-500">*</span> Wajib diisi. Pastikan informasi yang diberikan sudah benar.
+              </p>
+
+              <!-- TOMBOL KIRIM -->
+              <button
+                type="submit"
+                class="w-full py-3.5 bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700 text-white font-semibold rounded-xl text-sm transition-all duration-200 shadow-lg shadow-teal-500/25 hover:-translate-y-0.5 active:translate-y-0"
+              >
+                Kirim Pengajuan
+              </button>
+            </form>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- SKRIP TOMBOL SWITCH MODE & ANIMASI -->
+    <script>
+      const htmlElement = document.documentElement;
+      const darkModeToggle = document.getElementById("darkModeToggle");
+      const modeIcon = document.getElementById("modeIcon");
+
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        htmlElement.classList.add("dark");
+        if (modeIcon) modeIcon.textContent = "☀️";
+      } else {
+        htmlElement.classList.remove("dark");
+        if (modeIcon) modeIcon.textContent = "🌙";
+      }
+
+      if (darkModeToggle) {
+        darkModeToggle.addEventListener("click", () => {
+          if (htmlElement.classList.contains("dark")) {
+            htmlElement.classList.remove("dark");
+            localStorage.setItem("theme", "light");
+            if (modeIcon) modeIcon.textContent = "🌙";
+          } else {
+            htmlElement.classList.add("dark");
+            localStorage.setItem("theme", "dark");
+            if (modeIcon) modeIcon.textContent = "☀️";
+          }
+        });
+      }
+    </script>
+
+    <style>
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+  </body>
+</html>

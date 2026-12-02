@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Pengajuan Siswa - Petugas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: "class" }</script>
+  </head>
+  <body class="bg-gradient-to-br from-teal-50 via-gray-50 to-emerald-100 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 text-gray-800 dark:text-gray-100 min-h-screen transition-colors duration-300">
+    <div class="flex min-h-screen">
+      
+      <!-- SIDEBAR -->
+      <aside class="w-64 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md border-r border-gray-200 dark:border-gray-700 hidden md:flex flex-col justify-between z-20 sticky top-0 h-screen">
+        <div>
+          <div class="p-5 border-b border-gray-100 dark:border-gray-700/60 flex items-center space-x-3">
+            <div class="bg-gradient-to-tr from-teal-500 to-emerald-400 text-white p-2.5 rounded-xl shadow-md shadow-teal-500/30">🏫</div>
+            <div>
+              <h1 class="font-bold text-xs text-teal-600 dark:text-teal-400 uppercase tracking-wider">Pendataan</h1>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Kondisi Siswa</p>
+            </div>
+          </div>
+          <nav class="p-4 space-y-1.5 text-sm font-medium">
+            <a href="/petugas" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors"><span>📊</span><span>Dashboard</span></a>
+            <a href="/petugas/pengajuan" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-teal-500 text-white shadow-md shadow-teal-500/20"><span>📁</span><span>Daftar Pengajuan</span></a>
+            <a href="/petugas/audit" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors"><span>📜</span><span>Audit Log</span></a>
+          </nav>
+        </div>
+        <div class="p-4 border-t border-gray-100 dark:border-gray-700/60">
+          <a href="/logout" class="flex items-center justify-center space-x-2 w-full px-4 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/40 text-sm font-medium transition-colors"><span>🚪</span><span>Logout</span></a>
+        </div>
+      </aside>
+
+      <!-- KONTEN UTAMA -->
+      <div class="flex-1 flex flex-col min-w-0">
+        <header class="h-20 bg-white/60 dark:bg-gray-800/60 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-6 sm:px-10 sticky top-0 z-10">
+          <div class="flex items-center space-x-4">
+            <a href="/petugas/pengajuan" class="p-2 rounded-xl bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition text-xs font-semibold">← Kembali</a>
+            <div class="font-bold text-base tracking-tight">Detail Pengajuan Siswa</div>
+          </div>
+          <div class="flex items-center space-x-4">
+            <!-- TOMBOL SWITCH MODE YANG DISAMAKAN -->
+            <button id="darkModeToggle" class="bg-white/80 dark:bg-gray-700/80 backdrop-blur-md px-3.5 py-2 rounded-xl shadow-sm border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:scale-105 transition-all flex items-center gap-2 text-sm font-medium">
+              <span id="modeIcon">🌙</span>
+            </button>
+            <div class="flex items-center space-x-3 pl-2 border-l border-gray-200 dark:border-gray-700">
+              <span class="text-sm font-medium hidden sm:inline">Halo, <%= user.nama %>!</span>
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-500 to-emerald-400 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-teal-500/20">
+                <%= user.nama.charAt(0) %>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="p-6 sm:p-10 space-y-6 max-w-5xl mx-auto w-full">
+          <!-- Info Siswa Header dengan efek hover bergerak ke atas -->
+          <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 rounded-3xl border border-gray-200/60 dark:border-gray-700/60 shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+              <span class="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">Profil Siswa</span>
+              <h2 class="text-2xl font-bold tracking-tight mt-1"><%= siswa.nama %></h2>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Kelas: <span class="font-semibold text-gray-700 dark:text-gray-200"><%= siswa.kelas || '-' %></span> | Username: <span class="font-semibold text-gray-700 dark:text-gray-200"><%= siswa.username %></span></p>
+            </div>
+            <div class="flex items-center gap-3">
+              <a href="/petugas/pengajuan" class="px-4 py-2 rounded-xl bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-xs font-semibold transition">
+                ← Kembali ke Daftar
+              </a>
+              <div class="px-4 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 text-xs font-semibold">
+                Total: <%= pengajuanList.length %> Laporan
+              </div>
+            </div>
+          </div>
+
+          <!-- Daftar Laporan / Pengajuan dari Siswa Ini -->
+          <div class="space-y-6">
+            <% if (pengajuanList.length > 0) { %>
+              <% pengajuanList.forEach((item, index) => { %>
+                <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-gray-200/60 dark:border-gray-700/60 shadow-xl hover:-translate-y-1 transition-all duration-300 space-y-5">
+                  <div class="flex justify-between items-center border-b border-gray-200 dark:border-gray-700 pb-3">
+                    <h3 class="font-bold text-sm text-teal-600 dark:text-teal-400">Laporan #<%= index + 1 %></h3>
+                    <span class="text-xs text-gray-400">Waktu: <%= new Date(item.updated_at).toLocaleString('id-ID') %></span>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div>
+                      <span class="font-bold text-gray-400 uppercase tracking-wider">Alamat:</span>
+                      <p class="mt-1 font-semibold"><%= item.alamat %></p>
+                    </div>
+                    <div>
+                      <span class="font-bold text-gray-400 uppercase tracking-wider">Status Tinggal:</span>
+                      <p class="mt-1 font-semibold"><%= item.status_tinggal %></p>
+                    </div>
+                    <div>
+                      <span class="font-bold text-gray-400 uppercase tracking-wider">Kondisi Hunian:</span>
+                      <p class="mt-1 font-semibold"><%= item.kondisi_hunian %></p>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div>
+                      <span class="font-bold text-gray-400 uppercase tracking-wider">Kondisi Keluarga:</span>
+                      <p class="mt-1 font-semibold"><%= item.kondisi_keluarga %></p>
+                    </div>
+                    <div>
+                      <span class="font-bold text-gray-400 uppercase tracking-wider">Kendala yang Dialami:</span>
+                      <p class="mt-1 font-semibold"><%= item.kendala || '-' %></p>
+                    </div>
+                  </div>
+
+                  <!-- PREVIEW FOTO MENGGUNAKAN MODAL POPUP -->
+                  <div class="pt-2 border-t border-gray-100 dark:border-gray-700/60">
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Bukti Foto / Lampiran:</span>
+                    <div class="mt-2">
+                      <% if (item.foto) { %>
+                        <div onclick="bukaModal('/uploads/<%= item.foto %>')" class="inline-block w-28 h-28 rounded-2xl overflow-hidden border border-gray-300 dark:border-gray-600 hover:opacity-80 transition shadow-md cursor-pointer">
+                          <img src="/uploads/<%= item.foto %>" alt="Bukti Foto" class="w-full h-full object-cover">
+                        </div>
+                        <p class="text-[11px] text-gray-400 mt-1">Klik gambar untuk memperbesar dengan tombol kembali/tutup.</p>
+                      <% } else { %>
+                        <p class="text-xs text-gray-400 italic mt-1">Tidak ada foto yang diunggah pada laporan ini.</p>
+                      <% } %>
+                    </div>
+                  </div>
+
+                  <!-- Form Tindak Lanjut Petugas -->
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-gray-200 dark:border-gray-700 items-end">
+                    <div>
+                      <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Ubah Status</label>
+                      <select id="status-<%= item.id %>" class="w-full text-xs p-2.5 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                        <option value="belum_ditinjau" <%= item.status === 'belum_ditinjau' ? 'selected' : '' %>>Belum Ditinjau</option>
+                        <option value="perlu_komunikasi" <%= item.status === 'perlu_komunikasi' ? 'selected' : '' %>>Perlu Komunikasi</option>
+                        <option value="dirujuk_bk" <%= item.status === 'dirujuk_bk' ? 'selected' : '' %>>Dirujuk BK</option>
+                        <option value="dalam_pendampingan" <%= item.status === 'dalam_pendampingan' ? 'selected' : '' %>>Dalam Pendampingan</option>
+                        <option value="selesai" <%= item.status === 'selesai' ? 'selected' : '' %>>Selesai</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Catatan Internal Petugas</label>
+                      <input type="text" id="catatan-<%= item.id %>" value="<%= item.catatan_internal || '' %>" placeholder="Tambahkan catatan..." class="w-full text-xs p-2.5 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
+                    </div>
+
+                    <div class="flex space-x-2">
+                      <button onclick="simpanTindakLanjut('<%= item.id %>')" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white py-2.5 px-3 rounded-xl text-xs font-semibold transition shadow-md shadow-teal-600/20">
+                        💾 Simpan
+                      </button>
+                      <button onclick="hapusPengajuan('<%= item.id %>')" class="bg-red-100 hover:bg-red-200 text-red-600 dark:bg-red-950/50 dark:hover:bg-red-900 py-2.5 px-3 rounded-xl text-xs font-semibold transition">
+                        🗑️ Hapus
+                      </button>
+                    </div>
+                  </div>
+
+                </div>
+              <% }) %>
+            <% } else { %>
+              <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-8 rounded-3xl text-center text-sm text-gray-500">
+                Siswa ini belum memiliki riwayat pengajuan.
+              </div>
+            <% } %>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- MODAL POPUP PREVIEW FOTO -->
+    <div id="photoModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+      <div class="relative max-w-3xl w-full bg-white dark:bg-gray-800 rounded-3xl p-4 shadow-2xl overflow-hidden flex flex-col items-center">
+        <!-- Tombol Tutup / Kembali -->
+        <button onclick="tutupModal()" class="absolute top-4 right-4 bg-gray-200 dark:bg-gray-700 hover:bg-red-500 hover:text-white text-gray-700 dark:text-gray-200 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition shadow">
+          ✕
+        </button>
+        <h3 class="font-bold text-sm text-gray-600 dark:text-gray-300 mb-3 self-start pl-2">Preview Bukti Foto</h3>
+        <!-- Gambar Diperbesar -->
+        <img id="modalImage" src="" alt="Bukti Foto Full" class="max-h-[75vh] w-auto rounded-xl object-contain border border-gray-200 dark:border-gray-700">
+      </div>
+    </div>
+
+    <!-- SKRIP AKSI, MODAL & SCRIPT DARK/LIGHT MODE YANG KONSISTEN -->
+    <script>
+      const htmlElement = document.documentElement;
+      const darkModeToggle = document.getElementById("darkModeToggle");
+      const modeIcon = document.getElementById("modeIcon");
+
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        htmlElement.classList.add("dark");
+        if (modeIcon) modeIcon.textContent = "☀️";
+      } else {
+        htmlElement.classList.remove("dark");
+        if (modeIcon) modeIcon.textContent = "🌙";
+      }
+
+      if (darkModeToggle) {
+        darkModeToggle.addEventListener("click", () => {
+          if (htmlElement.classList.contains("dark")) {
+            htmlElement.classList.remove("dark");
+            localStorage.setItem("theme", "light");
+            if (modeIcon) modeIcon.textContent = "🌙";
+          } else {
+            htmlElement.classList.add("dark");
+            localStorage.setItem("theme", "dark");
+            if (modeIcon) modeIcon.textContent = "☀️";
+          }
+        });
+      }
+
+      function bukaModal(url) {
+        const modal = document.getElementById('photoModal');
+        const modalImg = document.getElementById('modalImage');
+        modalImg.src = url;
+        modal.classList.remove('hidden');
+      }
+
+      function tutupModal() {
+        const modal = document.getElementById('photoModal');
+        modal.classList.add('hidden');
+      }
+
+      document.getElementById('photoModal').addEventListener('click', (e) => {
+        if (e.target.id === 'photoModal') {
+          tutupModal();
+        }
+      });
+
+      async function simpanTindakLanjut(id) {
+        const status = document.getElementById(`status-${id}`).value;
+        const catatan_internal = document.getElementById(`catatan-${id}`).value;
+
+        try {
+          const response = await fetch(`/api/petugas/pengajuan/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status, catatan_internal })
+          });
+
+          const result = await response.json();
+          if (response.ok && result.success) {
+            alert("Status berhasil diperbarui!");
+            location.reload();
+          } else {
+            alert(result.message || "Gagal memperbarui status.");
+          }
+        } catch (err) {
+          console.error("Error:", err);
+          alert("Terjadi kesalahan pada jaringan.");
+        }
+      }
+
+      async function hapusPengajuan(id) {
+        if (!confirm("Apakah Anda yakin ingin menghapus data pengajuan ini?")) return;
+
+        try {
+          const response = await fetch(`/api/petugas/pengajuan/${id}`, {
+            method: 'DELETE'
+          });
+
+          const result = await response.json();
+          if (response.ok) {
+            alert(result.message || "Pengajuan berhasil dihapus.");
+            location.reload();
+          } else {
+            alert(result.message || "Gagal menghapus pengajuan.");
+          }
+        } catch (err) {
+          console.error("Error:", err);
+          alert("Terjadi kesalahan pada jaringan.");
+        }
+      }
+    </script>
+  </body>
+</html>

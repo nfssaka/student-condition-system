@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Pendataan Kondisi Siswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Konfigurasi Tailwind agar mendukung class 'dark' secara manual
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-teal-50 via-gray-50 to-emerald-100 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 min-h-screen flex items-center justify-center p-4 relative overflow-hidden transition-colors duration-300">
+
+    <!-- Tombol Ubah Mode (Dark/Light) di Pojok Kanan Atas -->
+    <button id="darkModeToggle" class="absolute top-6 right-6 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-3 rounded-2xl shadow-md border border-white/60 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:scale-105 transition-all duration-200 z-20 flex items-center gap-2 text-sm font-medium">
+        <span id="modeIcon">🌙</span>
+    </button>
+
+    <!-- Elemen Dekoratif Lingkaran Blur di Background -->
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-teal-200/50 dark:bg-teal-900/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-emerald-200/40 dark:bg-emerald-900/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Kotak Login Utama -->
+    <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md p-8 sm:p-10 rounded-3xl shadow-xl w-full max-w-md border border-white/60 dark:border-gray-700/60 relative z-10 transform transition-all duration-500 opacity-0 translate-y-4 animate-[fadeIn_0.6s_ease-out_forwards]">
+        
+        <!-- Header / Logo -->
+        <div class="text-center mb-8">
+            <div class="bg-gradient-to-tr from-teal-500 to-emerald-400 text-white w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl shadow-lg shadow-teal-500/30 transition-transform duration-300 hover:scale-105">
+                🏫
+            </div>
+            <h1 class="text-2xl font-bold text-gray-800 dark:text-white tracking-tight">Selamat Datang</h1>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Sistem Pendataan Kondisi Siswa</p>
+        </div>
+
+        <!-- Alert Error jika ada -->
+        <% if (error) { %>
+            <div class="mb-6 p-3.5 bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 text-sm rounded-xl border border-red-100 dark:border-red-900 flex items-center space-x-2">
+                <span>⚠️</span>
+                <span><%= error %></span>
+            </div>
+        <% } %>
+
+        <!-- Form Login -->
+        <form action="/login" method="POST" class="space-y-5">
+            <div>
+                <label class="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">Username</label>
+                <input type="text" name="username" placeholder="Masukkan username..." required class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/50 text-gray-800 dark:text-white focus:bg-white dark:focus:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 text-sm transition-all">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-2">Password</label>
+                <input type="password" name="password" placeholder="••••••••" required class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-900/50 text-gray-800 dark:text-white focus:bg-white dark:focus:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 text-sm transition-all">
+            </div>
+            
+            <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-600 hover:to-emerald-700 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-teal-500/25 hover:-translate-y-0.5 active:translate-y-0 text-sm">
+                Masuk Sekarang
+            </button>
+        </form>
+
+        <!-- Tautan ke Halaman Register -->
+        <div class="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
+            Belum punya akun? 
+            <a href="/register" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline">Daftar di sini</a>
+        </div>
+
+        <!-- Footer Kecil di dalam Card -->
+        <p class="text-center text-xs text-gray-400 dark:text-gray-500 mt-6">
+            &copy; 2026 Pendataan Kondisi Siswa
+        </p>
+    </div>
+
+    <!-- Script Sederhana untuk Dark Mode Toggle & Animasi -->
+    <script>
+        const htmlElement = document.documentElement;
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const modeIcon = document.getElementById('modeIcon');
+
+        // Cek memori / preferensi tema sebelumnya
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+            modeIcon.textContent = '☀️';
+        } else {
+            htmlElement.classList.remove('dark');
+            modeIcon.textContent = '🌙';
+        }
+
+        // Fungsi saat tombol ubah mode diklik
+        darkModeToggle.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                modeIcon.textContent = '🌙';
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                modeIcon.textContent = '☀️';
+            }
+        });
+
+        // Menangkap parameter error dari URL dan menampilkannya sebagai alert
+  const urlParams = new URLSearchParams(window.location.search);
+  const errorMessage = urlParams.get('error');
+  
+  if (errorMessage) {
+    alert(errorMessage);
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+    </script>
+
+    <style>
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</body>
+</html>
